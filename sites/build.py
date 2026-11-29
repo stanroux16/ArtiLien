@@ -3,7 +3,7 @@
 Usage : python3 build.py clients/<fichier>.json   (ou sans argument : tous les clients)
 Sortie : dist/<slug>/  (site statique prêt à déployer)
 """
-import json, sys, html, pathlib, shutil, re, subprocess, tempfile
+import json, sys, html, pathlib, shutil, re, subprocess, tempfile, urllib.parse
 
 ROOT = pathlib.Path(__file__).parent
 E = html.escape
@@ -156,7 +156,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--b);font-size:17px;l
 img,svg{max-width:100%;display:block}a{color:inherit}
 h1,h2,h3{font-family:var(--h);line-height:1.08;letter-spacing:-.01em}
 .wrap{width:min(1120px,92vw);margin-inline:auto}
-.ribbon{background:var(--dark);color:#f4f1ea;font-size:13px;padding:7px 0;text-align:center;font-family:system-ui,sans-serif}
+.ribbon{background:var(--dark);color:#f4f1ea;font-size:13px;padding:8px 14px;text-align:center;font-family:system-ui,sans-serif;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px}
+.rbtn{background:var(--acc);color:#fff!important;font-weight:700;font-size:14px;padding:8px 18px;border-radius:7px;border:2px solid #fff;text-decoration:none;white-space:nowrap}.rbtn:hover{filter:brightness(1.1)}.rhome{color:#f4f1ea;text-decoration:underline;font-size:12.5px}
 .ribbon b{color:#fff;background:var(--acc);padding:1px 8px;margin-right:4px}
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
@@ -325,7 +326,7 @@ LOGO_CSS = """
 # ---------- gabarits de page ----------
 USED_FONTS = set()
 
-def page_shell(p, t, pal, titre, body, active, extra_families=(), extra_css=""):
+def page_shell(p, t, pal, titre, body, active, extra_families=(), extra_css="", ribbon_btn=True):
     nom = E(p["nom"])
     desc = E(p.get("description_seo") or f'{p["nom"]} – {p["metier"]} à {p["ville"]}. Devis, horaires et contact.')
     lstyle = p.get("logo", "icone")
@@ -337,11 +338,22 @@ def page_shell(p, t, pal, titre, body, active, extra_families=(), extra_css=""):
         return f'<li><a href="{href}"{cur}>{label}</a></li>'
     nav = "".join([nav_item("index.html", "Accueil", "home"), nav_item("presentation.html", "Qui sommes-nous", "pres"),
                    nav_item("index.html#services", "Services", "serv"), nav_item("contact.html", "Contact", "contact")])
+    ttl = f'{p["nom"]} – {p["metier"]} à {p["ville"]}' if titre == "Accueil" else f'{titre} – {p["nom"]}'
+    initial = (p["nom"].strip()[:1] or "A").upper()
+    svg = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='{pal.get('acc', '#1d2430')}'/>"
+           f"<text x='32' y='46' font-size='40' text-anchor='middle' fill='#fff' font-family='Georgia,serif' font-weight='700'>{html.escape(initial)}</text></svg>")
+    fav = "data:image/svg+xml," + urllib.parse.quote(svg, safe="/:=' ")
     ribbon = ""
     if p.get("maquette", True):
-        ribbon = f'<div class="ribbon"><b>Maquette</b> proposée à {nom} par {E(p.get("agence", "votre agence web"))} — textes et visuels provisoires, tout est modifiable.</div>'
+        if p.get("demo"):
+            txt = f'<b>Démo</b> Exemple fictif de site pour un {E(p["metier"])}, créé par {E(p.get("agence", "ArtiLien"))}. Le même, à votre image ?'
+        else:
+            txt = f'<b>Maquette</b> proposée à {nom} par {E(p.get("agence", "votre agence web"))} — textes et visuels provisoires, tout est modifiable.'
+        btn = '<a class="rbtn" href="commande.html">Commander ce site</a>' if ribbon_btn else ""
+        home = '<a class="rhome" href="/">Toutes nos maquettes</a>' if p.get("demo") else ""
+        ribbon = f'<div class="ribbon"><span>{txt}</span>{btn}{home}</div>'
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(titre)} – {nom}</title><meta name="description" content="{desc}">{'<meta name="robots" content="noindex,nofollow">' if p.get("maquette", True) else ''}
+<title>{E(ttl)}</title><link rel="icon" href="{fav}"><meta name="theme-color" content="{pal.get('acc', '#1d2430')}"><meta name="description" content="{desc}">{'<meta name="robots" content="noindex,nofollow">' if p.get("maquette", True) else ''}
 {fonts}<style>{css_vars}{BASE_CSS}{LOGO_CSS}{EXTRA_CSS[p["secteur"]]}{extra_css}</style></head><body>
 {ribbon}
 <header class="top"><div class="wrap bar">{logo_link(p, lstyle)}
@@ -576,7 +588,7 @@ def build_commande(p, t, pal):
  if(!doms.length){document.getElementById('domnote').textContent='Indiquez le nom de domaine souhaité ci-dessous : nous vérifions sa disponibilité avant de continuer.'}
  var f=document.getElementById('fm'), msg=document.getElementById('msg'), btn=document.getElementById('send');
  f.addEventListener('submit',function(e){e.preventDefault();
-  var fd=new FormData(f);fd.append('slug',slug);fd.append('ref',ref);fd.append('t0',t0);fd.append('commerce',document.body.getAttribute('data-nom')||'');
+  var fd=new FormData(f);fd.append('slug',slug);fd.append('ref',ref);fd.append('t0',t0);if(!fd.get('commerce')){fd.append('commerce',document.body.getAttribute('data-nom')||'')}
   btn.disabled=true;btn.textContent='Envoi en cours…';msg.className='msg';
   fetch('/api/choix.php',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){
    if(j.ok){msg.className='msg ok';msg.textContent='Merci, vos choix sont enregistrés. Vous pouvez maintenant régler pour lancer la mise en ligne.';
@@ -596,6 +608,7 @@ def build_commande(p, t, pal):
   s.onerror=function(){started=false;pay.disabled=false;pay.textContent='Payer en ligne'};document.head.appendChild(s)});
 })();
 </script>"""
+    demo_field = ('<div><label class="l" for="commerce">Nom de votre commerce *</label><input id="commerce" name="commerce" type="text" required placeholder="ex. Boulangerie Durand, Nantes"></div>' if p.get("demo") else "")
     body = f"""<div data-nom-holder></div>
 <section class="ch-intro"><div class="wrap"><span class="kicker">Votre site, en 3 étapes</span><h1>Choisissez, validez, payez : c’est en ligne</h1>
 <p>Tout se fait ici, en quelques minutes. Rien n’est définitif : nous pouvons encore modifier après la mise en ligne.</p>
@@ -610,7 +623,7 @@ def build_commande(p, t, pal):
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">7</span>Votre adresse web</h2><p class="sub" id="domnote">Choisissez le nom de domaine de votre site. Tous ceux-ci étaient disponibles à l’envoi de notre mail.</p>
 <div class="doms" id="doms"><label class="dom"><input type="radio" name="domaine" value="__autre"><span style="white-space:nowrap">Autre :</span><input type="text" name="domaine_autre" placeholder="monsite.fr" style="border:0;border-bottom:1.5px solid #8b93a1;padding:4px;width:100%;min-width:0"></label></div></div></section>
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">8</span>Vos informations</h2><div class="fm">
-<div><label class="l" for="email">Votre e-mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+{demo_field}<div><label class="l" for="email">Votre e-mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
 <div class="row2"><div><label class="l" for="contact">Votre nom (facultatif)</label><input id="contact" name="contact" type="text" autocomplete="name"></div><div><label class="l" for="tel_contact">Téléphone (facultatif)</label><input id="tel_contact" name="tel_contact" type="tel" autocomplete="tel"></div></div>
 <div><label class="l" for="services">Vos services à mettre en avant <small class="h">4 à 6, avec une phrase chacun</small></label><textarea id="services" name="services" rows="4"></textarea></div>
 <div><label class="l" for="zone">Adresse et zone d’intervention</label><textarea id="zone" name="zone" rows="2"></textarea></div>
@@ -628,7 +641,7 @@ def build_commande(p, t, pal):
 <label class="check" style="margin:10px 0"><input type="checkbox" id="cgv"><span>J’ai lu et j’accepte les <a href="/cgv.html" target="_blank" rel="noopener" style="text-decoration:underline">conditions générales de vente</a>.</span></label>
 <button class="btn" id="paybtn" type="button" disabled>Payer en ligne</button><div id="paymsg" class="msg" role="status"></div><div id="checkout"></div></div></div></section>
 <script>document.body.setAttribute('data-nom',{json.dumps(p["nom"], ensure_ascii=False)})</script>{js}"""
-    return page_shell(p, t, pal, "Mon site", body, "", extra_families=["Playfair Display", "Source Sans 3", "Space Grotesk", "Inter"] + families_of(t["h"], t["b"]), extra_css=CHOIX_CSS + COMMANDE_CSS)
+    return page_shell(p, t, pal, "Mon site", body, "", extra_families=["Playfair Display", "Source Sans 3", "Space Grotesk", "Inter"] + families_of(t["h"], t["b"]), extra_css=CHOIX_CSS + COMMANDE_CSS, ribbon_btn=False)
 
 def build_merci(p, t, pal):
     body = """<section class="ch-intro" style="padding-bottom:60px"><div class="wrap"><span class="kicker">Paiement</span><h1 id="t">Vérification du paiement…</h1>
@@ -639,7 +652,7 @@ fetch('/api/statut.php?session_id='+encodeURIComponent(id)).then(function(r){ret
  if(j.ok&&j.paid){document.getElementById('t').textContent='Merci, paiement reçu !';document.getElementById('d').textContent='Nous lançons la mise en ligne de votre site. Vous recevez un e-mail de confirmation et votre facture dans les prochaines heures. Pour toute question, répondez simplement à nos e-mails.'}
  else{document.getElementById('t').textContent='Paiement non confirmé';document.getElementById('d').textContent='Votre paiement n’a pas abouti ou est encore en cours. Vous pouvez réessayer depuis la page précédente, ou nous écrire à artilien.contact@gmail.com.'}
 }).catch(function(){document.getElementById('t').textContent='Vérification impossible';document.getElementById('d').textContent='Écrivez-nous à artilien.contact@gmail.com : nous vérifions votre paiement.'})})();</script>"""
-    return page_shell(p, t, pal, "Merci", body, "", extra_css=CHOIX_CSS)
+    return page_shell(p, t, pal, "Merci", body, "", extra_css=CHOIX_CSS, ribbon_btn=False)
 
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
 

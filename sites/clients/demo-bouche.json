@@ -22,7 +22,8 @@
   "fonction": "boulanger-pâtissier",
   "icone_logo": "bread",
   "cta": "Passer commande",
-  "agence": "Stanislas Roux",
+  "agence": "ArtiLien",
   "annee": "2026",
-  "maquette": true
+  "maquette": true,
+  "demo": true
 }

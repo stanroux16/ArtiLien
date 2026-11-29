@@ -26,3 +26,8 @@
 - CGV rédigées (`sites/legal/cgv.html`, publiées sur artilien.com/cgv.html) ; case « j'accepte les CGV » obligatoire avant le bouton de paiement. À faire relire par Stan (pas un avis juridique ; clients professionnels uniquement ; adresse du prestataire sur les factures).
 - Factures : envoyées automatiquement par Stripe au client (réglage Dashboard : e-mails de factures/reçus). TVA non applicable art. 293 B.
 - Paiement intégré validé en mode test ; passage en live = nouvelle clé dans artilien-config.php (jamais dans le dépôt).
+
+## 29/11/2026 — Page d'accueil artilien.com + bandeau des maquettes
+- Accueil publique (sites/home/build_home.py) : présentation, 4 démos fictives (une par secteur : demo-bouche/beaute/batiment/auto), méthode en 3 étapes, tarif (190 € + 29 €/mois dès le 2e mois), contact, liens CGV et mentions légales (page racine). Sortie à la racine du dépôt privé artilien-maquettes.
+- Bandeau des maquettes : bouton « Commander ce site » bien visible vers commande.html (absent sur commande/merci) ; bandeau « Démo » + lien « Toutes nos maquettes » pour les démos (champ « Nom de votre commerce » obligatoire sur leur page de commande).
+- Onglet : titre « Nom – métier à ville » et favicon SVG (initiale sur la couleur du thème), theme-color.

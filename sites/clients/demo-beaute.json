@@ -22,7 +22,8 @@
   "fonction": "coiffeuse et fondatrice",
   "icone_logo": "scissors",
   "cta": "Prendre rendez-vous",
-  "agence": "Stanislas Roux",
+  "agence": "ArtiLien",
   "annee": "2026",
-  "maquette": true
+  "maquette": true,
+  "demo": true
 }

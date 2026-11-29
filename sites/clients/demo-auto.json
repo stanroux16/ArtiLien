@@ -22,7 +22,8 @@
   "fonction": "gérant",
   "icone_logo": "car",
   "cta": "Demander un devis",
-  "agence": "Stanislas Roux",
+  "agence": "ArtiLien",
   "annee": "2026",
-  "maquette": true
+  "maquette": true,
+  "demo": true
 }

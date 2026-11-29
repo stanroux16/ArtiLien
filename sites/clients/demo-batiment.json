@@ -21,7 +21,8 @@
   "dirigeant": "Prénom Martin",
   "fonction": "gérant",
   "icone_logo": "drop",
-  "agence": "Stanislas Roux",
+  "agence": "ArtiLien",
   "annee": "2026",
-  "maquette": true
+  "maquette": true,
+  "demo": true
 }
