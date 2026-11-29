@@ -583,9 +583,7 @@ def build_commande(p, t, pal):
  var slug=location.pathname.split('/').filter(Boolean).slice(-2,-1)[0]||'';
  var t0=Math.floor(Date.now()/1000);
  var doms=(q.get('d')||'').split(',').map(function(x){return x.trim().toLowerCase()}).filter(function(x){return /^[a-z0-9.-]+\\.[a-z]{2,}$/.test(x)}).slice(0,15);
- var box=document.getElementById('doms');
- doms.forEach(function(d){var l=document.createElement('label');l.className='dom';var i=document.createElement('input');i.type='radio';i.name='domaine';i.value=d;l.appendChild(i);l.appendChild(document.createTextNode(d));box.insertBefore(l,box.lastElementChild)});
- if(!doms.length){document.getElementById('domnote').textContent='Indiquez le nom de domaine souhaité ci-dessous : nous vérifions sa disponibilité avant de continuer.'}
+ if(doms.length){document.getElementById('domaines').value=doms.join('\n')}
  var f=document.getElementById('fm'), msg=document.getElementById('msg'), btn=document.getElementById('send');
  f.addEventListener('submit',function(e){e.preventDefault();
   var fd=new FormData(f);fd.append('slug',slug);fd.append('ref',ref);fd.append('t0',t0);if(!fd.get('commerce')){fd.append('commerce',document.body.getAttribute('data-nom')||'')}
@@ -620,8 +618,8 @@ def build_commande(p, t, pal):
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">4</span>Ton des textes</h2><div class="opts">{P["tones"]}</div></div></section>
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">5</span>Photos</h2><div class="opts">{P["photos"]}</div></div></section>
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">6</span>Sections et fonctions en plus</h2><p class="sub">Cochez celles qui vous intéressent (facultatif).</p><ul class="lst">{P["lst"]}</ul></div></section>
-<section class="ch-sec"><div class="wrap"><h2><span class="ch-num">7</span>Votre adresse web</h2><p class="sub" id="domnote">Choisissez le nom de domaine de votre site. Tous ceux-ci étaient disponibles à l’envoi de notre mail.</p>
-<div class="doms" id="doms"><label class="dom"><input type="radio" name="domaine" value="__autre"><span style="white-space:nowrap">Autre :</span><input type="text" name="domaine_autre" placeholder="monsite.fr" style="border:0;border-bottom:1.5px solid #8b93a1;padding:4px;width:100%;min-width:0"></label></div></div></section>
+<section class="ch-sec"><div class="wrap"><h2><span class="ch-num">7</span>Votre adresse web</h2><p class="sub" id="domnote">Indiquez un ou plusieurs noms de domaine souhaités, un par ligne, par ordre de préférence : nous vérifions leur disponibilité et retenons le premier libre.</p>
+<div><label class="l" for="domaines">Noms de domaine souhaités *</label><textarea id="domaines" name="domaines" rows="3" required placeholder="monsite.fr&#10;mon-site.com&#10;monsite.net"></textarea></div></div></section>
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">8</span>Vos informations</h2><div class="fm">
 {demo_field}<div><label class="l" for="email">Votre e-mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
 <div class="row2"><div><label class="l" for="contact">Votre nom (facultatif)</label><input id="contact" name="contact" type="text" autocomplete="name"></div><div><label class="l" for="tel_contact">Téléphone (facultatif)</label><input id="tel_contact" name="tel_contact" type="tel" autocomplete="tel"></div></div>

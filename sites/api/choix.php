@@ -15,7 +15,7 @@ if (($in['consent'] ?? '') !== '1') out(['ok' => false, 'error' => 'consentement
 $labels = [
   'commerce' => 'Commerce', 'contact' => 'Nom du contact', 'tel_contact' => 'Téléphone du contact',
   'palette' => 'Couleurs', 'police' => 'Police', 'logo' => 'Logo', 'ton' => 'Ton des textes', 'photos' => 'Photos',
-  'domaine' => 'Domaine choisi', 'domaine_autre' => 'Domaine proposé par le client',
+  'domaines' => 'Noms de domaine souhaités (par ordre de préférence)',
   'services' => 'Services à mettre en avant', 'zone' => 'Adresse et zone', 'horaires' => 'Horaires',
   'affiche' => 'E-mail et téléphone à afficher', 'legal' => 'Informations légales', 'site_aime' => 'Site qu\'il aime', 'remarques' => 'Remarques',
 ];
