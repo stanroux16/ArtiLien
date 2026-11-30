@@ -8,6 +8,7 @@ E = html.escape
 DEMOS = [("demo-bouche", "Commerces de bouche"), ("demo-beaute", "Beauté et bien-être"), ("demo-batiment", "Bâtiment et artisans"), ("demo-auto", "Automobile")]
 FONTS = [("fraunces", 500, "normal"), ("fraunces", 700, "normal"), ("inter", 400, "normal"), ("inter", 500, "normal"), ("inter", 600, "normal")]
 EMAIL = "artilien.contact@gmail.com"
+TEL = "02 19 12 15 73"; TEL_URI = "+33219121573"
 ACC = "#2f5bea"
 
 def faces():
@@ -54,7 +55,7 @@ def page(title, desc, body, index=True):
 <style>{faces()}{CSS}</style></head><body>
 <header class="top"><div class="bar"><a class="brand" href="/">Arti<i>Lien</i></a><nav><a class="l" href="/#maquettes">Maquettes</a><a class="l" href="/#methode">Comment ça marche</a><a class="l" href="/#tarif">Tarif</a><a class="l" href="/#contact">Contact</a><a class="btn sm" href="/#maquettes">Voir les maquettes</a></nav></div></header>
 {body}
-<footer><div class="wrap"><div>ArtiLien · Stanislas Roux, entrepreneur individuel · SIREN 133060277</div><div><a href="/cgv.html">Conditions générales de vente</a> · <a href="/mentions-legales.html">Mentions légales</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div></div></footer></body></html>"""
+<footer><div class="wrap"><div>ArtiLien · Stanislas Roux, entrepreneur individuel · SIREN 133060277</div><div><a href="/cgv.html">Conditions générales de vente</a> · <a href="/mentions-legales.html">Mentions légales</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="tel:{TEL_URI}">{TEL}</a></div></div></footer></body></html>"""
 
 def card(slug, label, d):
     return (f'<article class="demo"><a href="/m/{slug}/"><img src="/img/{slug}.jpg" alt="Aperçu de la maquette {E(d["nom"])}" width="900" height="600" loading="lazy"></a>'
@@ -91,11 +92,11 @@ def build():
 <ul class="inc"><li>Accueil, présentation, services, contact avec formulaire</li><li>Mentions légales et politique de confidentialité</li><li>Hébergement, nom de domaine et certificat de sécurité (HTTPS)</li><li>Une modification par mois sur simple e-mail</li><li>Vous restez propriétaire de vos contenus</li></ul>
 <p style="margin-top:18px;color:var(--mut);font-size:.92rem">TVA non applicable, art. 293 B du CGI. <a href="/cgv.html">Conditions générales de vente</a>.</p></div></section>
 
-<section id="contact" class="contact"><div class="wrap"><div class="head"><span class="kicker">Contact</span><h2>Une question ?</h2><p>Écrivez-nous, ou répondez directement au mail qui contenait votre maquette.</p></div>
-<a class="btn" href="mailto:{EMAIL}">{EMAIL}</a></div></section>"""
+<section id="contact" class="contact"><div class="wrap"><div class="head"><span class="kicker">Contact</span><h2>Une question ?</h2><p>Appelez-nous, écrivez-nous, ou répondez directement au mail qui contenait votre maquette.</p></div>
+<div class="cta" style="justify-content:center"><a class="btn" href="tel:{TEL_URI}">Appelez-nous : {TEL}</a><a class="btn ghost" href="mailto:{EMAIL}">{EMAIL}</a></div></div></section>"""
     (OUT / "index.html").write_text(page("ArtiLien – Sites internet pour artisans et commerçants", "Sites vitrines pour artisans et commerçants : maquette gratuite, choix en ligne, paiement sécurisé. 190 € puis 29 €/mois, sans engagement.", body), encoding="utf-8")
     ml = f"""<section class="hero"><div class="wrap" style="max-width:780px"><h1 style="font-size:2.4rem">Mentions légales</h1>
-<h3 style="margin-top:26px">Éditeur du site</h3><p>ArtiLien, exploité par Stanislas Roux, entrepreneur individuel – SIREN 133060277 – SIRET 13306027700018. Directeur de la publication : Stanislas Roux. Contact : <a href="mailto:{EMAIL}">{EMAIL}</a>. TVA non applicable, art. 293 B du CGI.</p>
+<h3 style="margin-top:26px">Éditeur du site</h3><p>ArtiLien, exploité par Stanislas Roux, entrepreneur individuel – SIREN 133060277 – SIRET 13306027700018. Directeur de la publication : Stanislas Roux. Contact : <a href="mailto:{EMAIL}">{EMAIL}</a>, <a href="tel:{TEL_URI}">{TEL}</a>. TVA non applicable, art. 293 B du CGI.</p>
 <h3 style="margin-top:22px">Hébergeur</h3><p>Hostinger International Ltd, Larnaca, Chypre – hostinger.fr.</p>
 <h3 style="margin-top:22px">Données personnelles</h3><p>Les informations saisies dans les formulaires de commande sont utilisées uniquement pour réaliser votre site et vous facturer ; elles ne sont pas cédées. Vous pouvez demander leur accès, rectification ou suppression à {EMAIL}. Le paiement est traité par Stripe : nous n’avons jamais accès à vos données de carte.</p>
 <h3 style="margin-top:22px">Maquettes de démonstration</h3><p>Les commerces présentés dans les maquettes de démonstration sont fictifs.</p></div></section>"""
