@@ -17,3 +17,10 @@ Repérer des commerçants et artisans SANS site web (Google Maps via recherche w
 1. Choisir/enregistrer le nom de domaine gratuit Hostinger (puis renseigner `Paramètres sites` B3 et passer B2 à « Envoi automatique … »).
 2. Créer les liens Stripe : installation 190 € (paiement unique) et abonnement 29 €/mois ; les coller en B8 et B9 de `Paramètres sites`.
 3. Vérifier le régime fiscal/activité : « création de sites » est une prestation différente de l'apport d'affaires (APE 8299Z) et des réponses aux avis.
+
+## Parcours client (décision du 30/11/2026)
+1. Mail 1 (HTML) : la maquette en ligne, répondre « OK ».
+2. Mail 2 (HTML, `sites/mails/apres-ok.html`) : brochure, domaines disponibles, page commande (choix + paiement 190 €). Mention : remboursable jusqu'à la mise en ligne définitive.
+3. Le client valide ses choix et son domaine ; Stan achète le domaine ; l'agent génère le site depuis le dépôt (JSON + build.py), crée le site Hostinger, déploie la branche `site-<slug>` et connecte le domaine.
+4. Mail 3 (HTML, `sites/mails/confirmation.html`) : site en ligne, comment demander une modification, abonnement sans engagement. Statut CRM « en ligne ».
+Remboursement avant mise en ligne : demandé par mail, fait par Stan dans Stripe (ALERTE dans le Journal) ; après mise en ligne : plus de remboursement promis.

@@ -80,7 +80,7 @@ apres_ok = wrap("Votre site est en route : choisissez votre style et votre adres
     + button("Voir toutes les options en PDF", "{URL_PDF}", primary=False, top=6, bottom=10)
     + steps
     + para('<b>Votre adresse web</b> : ces noms de domaine étaient disponibles à l’envoi de ce mail.<br>{CHIPS}', top=18, bottom=2)
-    + box("<b>{PRIX} € une seule fois</b> (création et mise en ligne), puis <b>{ABO} €/mois à partir du 2e mois</b> (1er mois offert) : hébergement, nom de domaine, sécurité et une modification par mois. Sans engagement, vous restez propriétaire de vos contenus.")
+    + box("<b>{PRIX} € une seule fois</b> (création et mise en ligne), puis <b>{ABO} €/mois à partir du 2e mois</b> (1er mois offert) : hébergement, nom de domaine, sécurité et une modification par mois. Sans engagement, vous restez propriétaire de vos contenus.<br><br><b>Remboursable jusqu’à la mise en ligne définitive</b> : si le site ne vous convient pas, il suffit de répondre à ce mail, vous êtes remboursé intégralement.")
     + para("Une question, un doute ? Répondez simplement à ce mail.<br><br>" + SIGN, top=4, bottom=26)
     + footer().replace("{LIGNE_SOURCE}", ""))
 

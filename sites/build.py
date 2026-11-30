@@ -634,7 +634,7 @@ def build_commande(p, t, pal):
 <div><button class="btn" id="send" type="submit">Enregistrer mes choix</button><div id="msg" class="msg" role="status"></div></div>
 </div></div></section></form>
 <section class="ch-sec" id="paiement" style="padding-bottom:60px"><div class="wrap"><h2><span class="ch-num">9</span>Paiement sécurisé</h2>
-<div class="panel"><b>Mise en ligne de votre site</b><div class="price"><div><b>{E(str(pi))} €</b>une seule fois, aujourd’hui<br>création et mise en ligne</div><div><b>{E(str(pa))} €/mois</b>à partir du 2e mois (1er mois offert)<br>hébergement, domaine, sécurité, une modification par mois, sans engagement</div></div>
+<div class="panel"><b>Mise en ligne de votre site</b><div class="price"><div><b>{E(str(pi))} €</b>une seule fois, aujourd’hui<br>création et mise en ligne</div><div><b>{E(str(pa))} €/mois</b>à partir du 2e mois (1er mois offert)<br>hébergement, domaine, sécurité, une modification par mois, sans engagement</div></div><p class="rb" style="margin:10px 0 0"><b>Remboursable jusqu’à la mise en ligne définitive</b> : répondez simplement à notre mail pour être remboursé.</p>
 <p style="font-size:.92rem;opacity:.85">Paiement par carte, traité par Stripe : nous ne voyons jamais vos données bancaires. Vous recevez une facture par e-mail. Résiliation à tout moment par simple mail.</p>
 <label class="check" style="margin:10px 0"><input type="checkbox" id="cgv"><span>J’ai lu et j’accepte les <a href="/cgv.html" target="_blank" rel="noopener" style="text-decoration:underline">conditions générales de vente</a>.</span></label>
 <button class="btn" id="paybtn" type="button" disabled>Payer en ligne</button><div id="paymsg" class="msg" role="status"></div><div id="checkout"></div></div></div></section>
