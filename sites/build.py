@@ -677,8 +677,9 @@ def build_site(path):
     for name, fn in pages.items():
         (out / name).write_text(fn(p, t, pal), encoding="utf-8")
     (out / "personnalisation.html").write_text(build_choix(p, t, pal, has_pdf=bool(CHROME)), encoding="utf-8")
-    (out / "commande.html").write_text(build_commande(p, t, pal), encoding="utf-8")
-    (out / "merci.html").write_text(build_merci(p, t, pal), encoding="utf-8")
+    if p.get("maquette", True):  # formulaire de commande : maquettes seulement, jamais sur un site définitif
+        (out / "commande.html").write_text(build_commande(p, t, pal), encoding="utf-8")
+        (out / "merci.html").write_text(build_merci(p, t, pal), encoding="utf-8")
     (out / "fonts").mkdir()
     for fn in sorted(USED_FONTS):
         shutil.copy(FONTS_DIR / fn, out / "fonts" / fn)
