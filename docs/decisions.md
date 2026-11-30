@@ -41,3 +41,6 @@
 - Fin d'appel (entrant ou sortant) : n8n relit la conversation via l'API ElevenLabs (credential Header Auth) ; un appel entrant crée une ligne « Appel entrant » + mail de signalement à Stan.
 - Doublons : le récupérateur de prospects ajoutait les mêmes commerces chaque jour (198 lignes pour 76 commerces) ; nettoyé + filtre des ID déjà en base.
 - « Sites – Clients et suivi » activé (n8n envoie mail 1 et mail 3 ; l'agent génère les sites depuis demo-<secteur>.json). « Sites – Prospection » reste désactivé.
+
+## 30/11/2026 (nuit) — Formulaire de contact des sites définitifs
+Décision de Stan : à la validation du formulaire de contact, la demande doit arriver chez le PROPRIÉTAIRE du site, à l'e-mail qu'il nous a envoyé (colonne E-mail de `Clients sites` dans le CRM). Mise en œuvre : `build.py` génère `contact.php` quand `"maquette": false` (destinataire = `email_formulaire`, sinon `email`) ; les maquettes gardent l'envoi simulé (jamais de mail vers un commerce non client). Les agents renseignent `email_formulaire` à la régénération et testent l'envoi après mise en ligne.

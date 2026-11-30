@@ -400,21 +400,71 @@ def build_pres(p, t, pal):
 <div class="band"><div class="wrap in"><h2>Un projet ? Discutons-en.</h2><a class="btn" href="contact.html">Nous contacter</a></div></div>"""
     return page_shell(p, t, pal, "Qui sommes-nous", body, "pres")
 
+CONTACT_JS = """<script>
+(function(){var f=document.getElementById('f'),ok=document.getElementById('ok'),er=document.getElementById('er'),t0=Math.floor(Date.now()/1000);
+f.addEventListener('submit',function(ev){ev.preventDefault();er.style.display='none';
+ var b=f.querySelector('button[type=submit]');b.disabled=true;
+ var fd=new FormData(f);fd.append('t0',t0);
+ fetch('contact.php',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){
+  if(j.ok){f.style.display='none';ok.style.display='block'}
+  else{er.textContent=j.error==='trop_rapide'?'Veuillez patienter quelques secondes puis réessayer.':'Votre message n’a pas pu être envoyé. Merci de réessayer ou de nous appeler.';er.style.display='block';b.disabled=false}
+ }).catch(function(){er.textContent='Votre message n’a pas pu être envoyé. Merci de réessayer ou de nous appeler.';er.style.display='block';b.disabled=false});});})();
+</script>"""
+
+CONTACT_PHP = r"""<?php
+// Formulaire de contact : envoie la demande du visiteur au propriétaire du site. Aucun secret ici.
+declare(strict_types=1);
+header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
+function fin(array $d, int $c = 200): void { http_response_code($c); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
+function net(?string $s, int $max): string { $s = str_replace("\0", '', (string)$s); $s = strip_tags($s); return mb_substr(trim($s), 0, $max); }
+function ligne(?string $s, int $max): string { return preg_replace('/[\r\n]+/', ' ', net($s, $max)); }
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fin(['ok' => false, 'error' => 'methode'], 405);
+$in = $_POST;
+if (ligne($in['website'] ?? '', 50) !== '') fin(['ok' => true]);                       // pot de miel : robot
+if (time() - (int)($in['t0'] ?? 0) < 4) fin(['ok' => false, 'error' => 'trop_rapide'], 400);
+// limite : 6 envois par heure et par IP
+$rl = sys_get_temp_dir() . '/ct-' . md5(__DIR__ . ($_SERVER['REMOTE_ADDR'] ?? '0')) . '.json'; $now = time(); $h = [];
+if (is_file($rl)) $h = array_filter((array)json_decode((string)file_get_contents($rl), true), fn($x) => $x > $now - 3600);
+if (count($h) >= 6) fin(['ok' => false, 'error' => 'trop_de_demandes'], 429);
+$h[] = $now; @file_put_contents($rl, json_encode(array_values($h)), LOCK_EX);
+$nom = ligne($in['nom'] ?? '', 120); $tel = ligne($in['tel'] ?? '', 40); $email = ligne($in['email'] ?? '', 150);
+$objet = ligne($in['objet'] ?? '', 120); $msg = net($in['message'] ?? '', 4000);
+if ($nom === '' || $msg === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) fin(['ok' => false, 'error' => 'champs'], 400);
+$dest = '__DEST__';
+$host = preg_replace('/^www\./', '', preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost'));
+$sujet = 'Nouvelle demande via votre site' . ($objet !== '' ? ' – ' . $objet : '');
+$corps = "Vous avez reçu une demande depuis le formulaire de contact de votre site.\n\nNom : $nom\nTéléphone : $tel\nE-mail : $email\nObjet : $objet\n\nMessage :\n$msg\n\n--\nVous pouvez répondre directement à ce mail : la réponse part vers le visiteur.";
+$en = "From: Formulaire __NOM__ <no-reply@$host>\r\nReply-To: $email\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+$ok = @mail($dest, '=?UTF-8?B?' . base64_encode($sujet) . '?=', $corps, $en);
+if (!$ok) { error_log('contact.php : envoi impossible'); fin(['ok' => false, 'error' => 'envoi'], 500); }
+fin(['ok' => true]);
+"""
+
 def build_contact(p, t, pal):
+    live = not p.get("maquette", True)
+    if live:
+        form_attrs = 'method="post" action="contact.php"'
+        ok_block = ('<div class="ok" id="ok">Merci ! Votre message a bien été envoyé. Nous vous répondons rapidement.</div>'
+                    '<div class="err" id="er" style="display:none;background:#fde8e8;color:#7f1d1d;padding:14px 16px;margin-top:14px;font-weight:500"></div>'
+                    '<input form="f" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'
+                    + CONTACT_JS)
+    else:
+        form_attrs = 'onsubmit="event.preventDefault();this.style.display=\'none\';document.getElementById(\'ok\').style.display=\'block\'"'
+        ok_block = '<div class="ok" id="ok">Merci ! Votre message a bien été pris en compte (envoi simulé dans cette maquette).</div>'
     opts = "".join(f"<option>{E(s[1])}</option>" for s in services_of(p, t)) + "<option>Autre demande</option>"
     body = f"""<section><div class="wrap split" style="align-items:start"><div><span class="kicker">Contact</span><div class="sec-head" style="margin-bottom:24px"><h2>Parlons de votre besoin</h2><p>Réponse sous 24 h ouvrées.</p></div>
 <div class="info"><div>{icon("phone", 22)}<span><b>Téléphone</b><br><a href="tel:{E(p['tel'].replace(' ',''))}">{E(p['tel'])}</a></span></div>
 <div>{icon("mail", 22)}<span><b>Email</b><br><a href="mailto:{E(p['email'])}">{E(p['email'])}</a></span></div>
 <div>{icon("pin", 22)}<span><b>Adresse</b><br>{E(p['adresse'])}</span></div>
 <div>{icon("clock", 22)}<span><b>Horaires</b><br>{E(p.get("horaires", t["horaires"]))}</span></div></div></div>
-<div><form class="contact" id="f" onsubmit="event.preventDefault();this.style.display='none';document.getElementById('ok').style.display='block'">
+<div><form class="contact" id="f" {form_attrs}>
 <div class="row2"><div><label for="n">Nom et prénom *</label><input id="n" name="nom" required autocomplete="name"></div><div><label for="t">Téléphone *</label><input id="t" name="tel" type="tel" required autocomplete="tel"></div></div>
 <div><label for="e">Email *</label><input id="e" name="email" type="email" required autocomplete="email"></div>
 <div><label for="s">Objet de la demande</label><select id="s" name="objet">{opts}</select></div>
 <div><label for="m">Votre message *</label><textarea id="m" name="message" rows="5" required placeholder="Décrivez votre besoin en quelques lignes"></textarea></div>
 <label class="check"><input type="checkbox" required><span>J’accepte que mes données soient utilisées pour répondre à ma demande, conformément à la <a href="politique-confidentialite.html">politique de confidentialité</a>.</span></label>
 <button class="btn" type="submit">Envoyer ma demande</button></form>
-<div class="ok" id="ok">Merci ! Votre message a bien été pris en compte (envoi simulé dans cette maquette).</div></div></div></section>"""
+{ok_block}</div></div></section>"""
     return page_shell(p, t, pal, "Contact", body, "contact")
 
 def todo(x):
@@ -680,6 +730,11 @@ def build_site(path):
     if p.get("maquette", True):  # formulaire de commande : maquettes seulement, jamais sur un site définitif
         (out / "commande.html").write_text(build_commande(p, t, pal), encoding="utf-8")
         (out / "merci.html").write_text(build_merci(p, t, pal), encoding="utf-8")
+    if not p.get("maquette", True):  # site définitif : le formulaire de contact écrit au propriétaire
+        dest = (p.get("email_formulaire") or p["email"]).strip()
+        if not re.fullmatch(r"[^@\s\"'<>\\]+@[^@\s\"'<>\\]+\.[a-z]{2,}", dest, re.I):
+            sys.exit("ERREUR : email_formulaire/email invalide : " + dest)
+        (out / "contact.php").write_text(CONTACT_PHP.replace("__DEST__", dest).replace("__NOM__", p["nom"].replace("'", "")), encoding="utf-8")
     (out / "fonts").mkdir()
     for fn in sorted(USED_FONTS):
         shutil.copy(FONTS_DIR / fn, out / "fonts" / fn)

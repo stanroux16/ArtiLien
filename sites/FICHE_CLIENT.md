@@ -30,7 +30,7 @@ Répondez simplement par mail, en reprenant les numéros. Tout reste modifiable 
 | 5 | `services` (liste de `titre`, `texte`, `icone`) |
 | 6 | `ville`, `zone`, `adresse` |
 | 7 | `horaires` |
-| 8 | `email`, `tel` |
+| 8 | `email`, `tel` (affichés sur le site) ; `email_formulaire` = e-mail du client dans `Clients sites` (reçoit les messages du formulaire de contact) |
 | 9 | `legal` (`forme`, `siret`, `tva`, `directeur`, `reglemente`, `mediateur`) |
 | 10 | sections à ajouter |
 | 11 | `logo` |
