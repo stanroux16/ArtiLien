@@ -18,6 +18,14 @@ Choix du client (brochure) : `palette` (clé du secteur : A/B/C = ordre dans `TH
 - Les mentions légales gardent leurs champs surlignés « à compléter » : ne rien inventer (SIRET etc.).
 - Une maquette sans réponse est supprimée après 30 jours.
 
+## Site définitif d'un client payé (on part du DÉPÔT, jamais de la page en ligne)
+La source d'un site est toujours son fichier JSON + `build.py`, jamais la page HTML publiée (on ne « retouche » pas une maquette en ligne, on régénère).
+1. **Source** : le JSON de chaque maquette est conservé dans la branche `sources` du dépôt PRIVÉ `stanroux16/artilien-maquettes` (fichier `clients/<slug>.json`, hors branche `main` donc jamais publié ; jamais dans ce dépôt public). L'agent de prospection l'y pousse en même temps que la maquette. Pas de JSON : le recréer depuis « Prospects sites » + informations publiques.
+2. **Régénérer** : récupérer le JSON (`git show origin/sources:clients/<slug>.json` dans un clone du dépôt privé), appliquer les choix du client (colonne E de « Clients sites » ; table de correspondance dans `FICHE_CLIENT.md`), `"maquette": false`, `python3 build.py clients/<slug>.json`, supprimer `personnalisation.html/.pdf` de `dist/<slug>/`. Mettre à jour le JSON dans la branche `sources`.
+3. **Publier** : un seul commit + push dans le dépôt privé. Site de test / sous artilien.com : `m/<slug>/` sur `main`. Vrai client : branche `site-<slug>` à la racine, déployée sur son domaine.
+4. **Vérifier** : `WebFetch` est refusé sur `artilien.com/m/` (robots.txt `Disallow: /m/`, voulu pour les maquettes) et le shell ne joint pas le domaine. Contrôler avec le connecteur Hostinger : `hosting_files_list-website-and-directories` (domain `artilien.com`, `directory` `m/<slug>`) doit lister `index.html` ; sur le domaine d'un vrai client, `WebFetch https://<domaine>/` fonctionne.
+5. **Délai promis** : la tâche de création tourne chaque jour ouvré à 17 h (Paris) : commande passée avant 17 h = site en ligne avant 19 h, sinon le lendemain.
+
 ## Fiche de choix client
 `FICHE_CLIENT.md` : envoyée par mail après le « OK » du commerçant. Les réponses sont recopiées dans `Clients sites` du CRM puis appliquées dans le JSON.
 

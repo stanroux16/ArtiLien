@@ -31,3 +31,5 @@
 - Accueil publique (sites/home/build_home.py) : présentation, 4 démos fictives (une par secteur : demo-bouche/beaute/batiment/auto), méthode en 3 étapes, tarif (190 € + 29 €/mois dès le 2e mois), contact, liens CGV et mentions légales (page racine). Sortie à la racine du dépôt privé artilien-maquettes.
 - Bandeau des maquettes : bouton « Commander ce site » bien visible vers commande.html (absent sur commande/merci) ; bandeau « Démo » + lien « Toutes nos maquettes » pour les démos (champ « Nom de votre commerce » obligatoire sur leur page de commande).
 - Onglet : titre « Nom – métier à ville » et favicon SVG (initiale sur la couleur du thème), theme-color.
+
+- 30/11/2026 : un site client se génère à partir du dépôt (JSON conservé dans la branche `sources` du dépôt privé + `build.py`), jamais en partant de la page en ligne. Vérification via le connecteur Hostinger (WebFetch refusé sur /m/ par robots.txt). Tâche de création de site à 17 h ; l'agent vocal annonce « configuration en 5 minutes, site en ligne avant 19 h » (commande avant 17 h, sinon lendemain).
