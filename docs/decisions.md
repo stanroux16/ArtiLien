@@ -44,3 +44,8 @@
 
 ## 30/11/2026 (nuit) — Formulaire de contact des sites définitifs
 Décision de Stan : à la validation du formulaire de contact, la demande doit arriver chez le PROPRIÉTAIRE du site, à l'e-mail qu'il nous a envoyé (colonne E-mail de `Clients sites` dans le CRM). Mise en œuvre : `build.py` génère `contact.php` quand `"maquette": false` (destinataire = `email_formulaire`, sinon `email`) ; les maquettes gardent l'envoi simulé (jamais de mail vers un commerce non client). Les agents renseignent `email_formulaire` à la régénération et testent l'envoi après mise en ligne.
+
+## 01/12/2026 (soir) — Chaîne automatique choix → site → mail 3
+- Décision de Stan : dès que le client a PAYÉ l'installation et envoyé ses choix, le site est généré et mis en ligne sans intervention de Stan, sur un sous-domaine gratuit Hostinger (adresse provisoire) ; le domaine choisi est branché plus tard (Stan l'achète, ALERTE dans le Journal).
+- Mise en œuvre : workflow n8n 3 (inchangé) enregistre les choix ; l'agent « Sites – Clients et suivi » passe d'un rythme 9h/12h/17h à une session par heure ouvrée (8h03-19h03) et crée le site à chaque session si choix + paiement confirmés ; nouvelle colonne O « URL du site en ligne » dans « Clients sites » ; le workflow n8n 4 envoie le mail 3 dès que F (date de mise en ligne) et O (URL https) sont remplis, avec le lien réel du site.
+- Limite connue : un workflow n8n seul ne peut pas lancer build.py ni pousser dans le dépôt privé (pas de clé GitHub/Hostinger dans n8n) ; délai de bout en bout = jusqu'à 1 h. Remboursement : tant que le domaine n'est pas branché, une demande reste traitée comme « avant mise en ligne définitive ».
