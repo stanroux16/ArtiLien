@@ -5,7 +5,7 @@ import sys, pathlib, shutil, subprocess, json, html, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist-home"
 E = html.escape
-DEMOS = [("demo-bouche", "Commerces de bouche"), ("demo-beaute", "Beauté et bien-être"), ("demo-batiment", "Bâtiment et artisans"), ("demo-auto", "Automobile")]
+DEMOS = [("demo-bouche", "Commerces de bouche"), ("demo-beaute", "Beauté et bien-être"), ("demo-batiment", "Bâtiment et artisans"), ("demo-auto", "Automobile"), ("demo-boutique", "Boutique en ligne")]
 FONTS = [("fraunces", 500, "normal"), ("fraunces", 700, "normal"), ("inter", 400, "normal"), ("inter", 500, "normal"), ("inter", 600, "normal")]
 EMAIL = "artilien.contact@gmail.com"
 TEL = "02 19 12 15 73"; TEL_URI = "+33219121573"

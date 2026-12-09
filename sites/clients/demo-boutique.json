@@ -1,0 +1,37 @@
+{
+  "slug": "demo-boutique",
+  "secteur": "boutique",
+  "nom": "L'Épicerie des Halles",
+  "metier": "épicerie fine en ligne",
+  "ville": "Lyon",
+  "zone": "",
+  "tel": "04 00 00 00 00",
+  "email": "contact@exemple.fr",
+  "adresse": "12 rue de l'Exemple, 69000 Lyon",
+  "titre": [
+    "Épicerie fine,",
+    "commandée en ligne"
+  ],
+  "slogan": "Produits choisis, expédiés chez vous ou à retirer en boutique.",
+  "accroche": "Parcourez le catalogue, ajoutez vos produits au panier et recevez votre commande chez vous, ou venez la retirer en boutique.",
+  "presentation": [
+    "L'Épicerie des Halles est une boutique d'épicerie fine installée à Lyon, avec une boutique en ligne.",
+    "Notre priorité : des produits sélectionnés avec soin, des prix clairs et une commande simple du début à la fin."
+  ],
+  "dirigeant": "Prénom Nom",
+  "fonction": "gérant",
+  "icone_logo": "bag",
+  "cta": "Voir la boutique",
+  "produits": [
+    {"nom": "Confiture de saison", "prix": "6,50 €", "texte": "Pot de 250 g, préparée en petites quantités."},
+    {"nom": "Miel de fleurs", "prix": "8,90 €", "texte": "Pot de 500 g, récolte locale."},
+    {"nom": "Huile d'olive vierge extra", "prix": "14,00 €", "texte": "Bouteille de 50 cl, première pression à froid."},
+    {"nom": "Biscuits au beurre", "prix": "5,20 €", "texte": "Boîte de 200 g, cuits à la commande."},
+    {"nom": "Thé en vrac", "prix": "9,80 €", "texte": "Sachet de 100 g, plusieurs parfums disponibles."},
+    {"nom": "Coffret découverte", "prix": "29,00 €", "texte": "Une sélection de nos produits, prête à offrir."}
+  ],
+  "agence": "ArtiLien",
+  "annee": "2026",
+  "maquette": true,
+  "demo": true
+}

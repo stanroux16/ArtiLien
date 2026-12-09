@@ -32,6 +32,11 @@ ICONS = {
     "phone": '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
     "pin": '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     "mail": '<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>',
+    "bag": '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+    "box": '<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>',
+    "card": '<path d="M3 6h18v12H3zM3 10h18M7 15h4"/>',
+    "truck": '<path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    "tag": '<path d="M3 12V4h8l10 10-8 8zM7.5 7.5h.01"/>',
 }
 
 def icon(name, size=28):
@@ -125,10 +130,37 @@ THEMES = {
         "etapes": ["Prise de rendez-vous", "Diagnostic et devis", "Réparation", "Restitution et conseils"],
         "horaires": "Lun – Ven : 8h – 12h / 14h – 18h30 · Sam : 8h – 12h",
     },
+    "boutique": {
+        "fonts": "Jost:wght@400;500&family=Inter:wght@400;500;600",
+        "h": "'Jost', 'Helvetica Neue', sans-serif", "b": "'Inter', system-ui, sans-serif",
+        "palettes": {
+            "ardoise": dict(bg="#f6f5f2", ink="#1c1e23", acc="#1f3a5f", acc2="#d4a017", soft="#e9e7e1", dark="#1c1e23"),
+            "corail":  dict(bg="#faf5f1", ink="#2a1f1c", acc="#c2452d", acc2="#2f4858", soft="#f0e4dc", dark="#2a1f1c"),
+            "foret":   dict(bg="#f4f5f0", ink="#1e2620", acc="#2f6b4f", acc2="#c58a2e", soft="#e4e8dc", dark="#1e2620"),
+        },
+        "defaut_palette": "ardoise",
+        "tag": "Boutique en ligne",
+        "hero_kicker": "Commandez en ligne",
+        "default_services": [
+            ("bag", "Nouveautés", "Les derniers produits arrivés en boutique, à découvrir en premier."),
+            ("tag", "Les incontournables", "Les produits préférés de nos clients, toujours disponibles."),
+            ("box", "Idées cadeaux", "Coffrets et sélections pour offrir, avec emballage soigné."),
+            ("leaf", "Sélection de saison", "Des produits choisis pour la saison, en quantité limitée."),
+        ],
+        "valeurs": [("Paiement sécurisé", "Règlement par carte bancaire via un prestataire de paiement reconnu."), ("Livraison suivie", "Votre colis est expédié avec un numéro de suivi."), ("Retrait en boutique", "Commandez en ligne et retirez sur place, si vous avez un magasin."), ("Une vraie personne répond", "Une question sur une commande ? Écrivez-nous ou appelez-nous.")],
+        "etapes": ["Vous choisissez vos produits", "Vous payez en ligne", "Nous préparons votre commande", "Livraison ou retrait"],
+        "horaires": "Boutique en ligne ouverte 24 h/24",
+    },
 }
 
 # ---------- illustrations de hero ----------
 def hero_art(secteur):
+    if secteur == "boutique":
+        return ('<svg viewBox="0 0 520 440" class="art" role="img" aria-label="Illustration de boutique"><circle cx="260" cy="230" r="190" fill="var(--soft)"/>'
+                '<g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M110 190h300v170H110z" fill="var(--bg)"/>'
+                '<path d="M100 190l22-62h276l22 62z" fill="var(--acc)" fill-opacity=".92"/><path d="M160 190l-6-62M224 190l-3-62M288 190v-62M352 190l3-62"/>'
+                '<path d="M140 360V250h72v110"/><path d="M240 250h112v66H240z"/><path d="M240 283h112M296 250v66"/></g>'
+                '<g fill="none" stroke="var(--acc2)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M398 270h74l-7 96h-60z" fill="var(--bg)"/><path d="M417 270v-14a19 19 0 0 1 38 0v14"/></g></svg>')
     if secteur == "batiment":
         return ('<svg viewBox="0 0 520 420" class="art" role="img" aria-label="Plan de maison"><defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="currentColor" stroke-opacity=".12"/></pattern></defs>'
                 '<rect width="520" height="420" fill="url(#g)"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">'
@@ -242,6 +274,20 @@ section.alt{background:var(--soft)}.steps li{border-radius:0;border-top:3px dott
 .card{border-left:5px solid var(--acc)}h2,h3{text-transform:uppercase;letter-spacing:-.005em}.logo{text-transform:uppercase}
 .logo .mark{transform:skewX(-12deg)}.steps li::before{font-style:italic}
 """,
+    "boutique": """
+h1,h2,h3,h4{font-weight:500}.logo{font-weight:500}.steps li::before{font-weight:500}
+.hero{background:linear-gradient(180deg,color-mix(in srgb,var(--soft) 70%,transparent),transparent 85%)}
+.hero h1 em{font-style:normal;color:var(--acc)}.kicker{background:var(--soft);padding:5px 14px;border-radius:999px}
+.btn{border-radius:10px}.card{border-radius:14px}.ph{border-radius:12px}.quote{border-radius:16px}.logo .mark{border-radius:10px}
+input,textarea,select{border-radius:10px}.steps li{border-top:2px solid var(--acc)}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.prod{background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
+.prod:hover{box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}.prod .ph{border:0;border-radius:0}
+.prod .pb{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}.prod h3{font-size:1.3rem}.prod p{opacity:.85;font-size:.95rem;flex:1}
+.pf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.pr{font-family:var(--h);font-size:1.55rem;font-weight:500;white-space:nowrap}.pf{flex-wrap:wrap}
+.prod .btn{padding:10px 16px;font-size:.92rem}.cartlink{font-weight:600}
+.reass{display:flex;flex-wrap:wrap;gap:12px 36px;padding:20px 0;font-size:.95rem}.reass span{display:flex;gap:10px;align-items:center}.reass .ico{color:var(--acc)}
+""",
 }
 
 
@@ -265,7 +311,7 @@ FONT_SETS = {  # choix « Police » de la brochure : A = police du secteur (déf
     "moderne": {"label": "Moderne et nette", "h": "'Space Grotesk', system-ui, sans-serif", "b": "'Inter', system-ui, sans-serif"},
 }
 FONTS_DIR = ROOT / "fonts"
-PAL_LABELS = {"ble": "blé", "sauge": "sauge"}
+PAL_LABELS = {"ble": "blé", "sauge": "sauge", "foret": "forêt"}
 
 def families_of(*stacks):
     out = []
@@ -325,6 +371,9 @@ LOGO_CSS = """
 
 # ---------- gabarits de page ----------
 USED_FONTS = set()
+CART_JS = """<script>(function(){var k='artilien_cn';function g(){try{return parseInt(sessionStorage.getItem(k)||'0',10)||0}catch(e){return 0}}
+function s(n){try{sessionStorage.setItem(k,String(n))}catch(e){}}var el=document.getElementById('cn');function r(){if(el)el.textContent=g()}
+window.addCart=function(){s(g()+1);r()};r()})();</script>"""
 
 def page_shell(p, t, pal, titre, body, active, extra_families=(), extra_css="", ribbon_btn=True):
     nom = E(p["nom"])
@@ -336,8 +385,12 @@ def page_shell(p, t, pal, titre, body, active, extra_families=(), extra_css="", 
     def nav_item(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
         return f'<li><a href="{href}"{cur}>{label}</a></li>'
+    shop = p["secteur"] == "boutique"
     nav = "".join([nav_item("index.html", "Accueil", "home"), nav_item("presentation.html", "Qui sommes-nous", "pres"),
-                   nav_item("index.html#services", "Services", "serv"), nav_item("contact.html", "Contact", "contact")])
+                   nav_item("index.html#produits", "Produits", "serv") if shop else nav_item("index.html#services", "Services", "serv"),
+                   nav_item("contact.html", "Contact", "contact")])
+    if shop:
+        nav += '<li><a class="cartlink" href="index.html#produits">Panier (<span id="cn">0</span>)</a></li>'
     ttl = f'{p["nom"]} – {p["metier"]} à {p["ville"]}' if titre == "Accueil" else f'{titre} – {p["nom"]}'
     initial = (p["nom"].strip()[:1] or "A").upper()
     svg = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='{pal.get('acc', '#1d2430')}'/>"
@@ -362,27 +415,40 @@ def page_shell(p, t, pal, titre, body, active, extra_families=(), extra_css="", 
 <footer><div class="wrap"><div class="cols"><div><h4>{nom}</h4><p>{E(p["slogan"])}</p><p style="margin-top:10px">{E(p["ville"])}{(' · ' + E(p['zone'])) if p.get('zone') else ''}</p></div>
 <div><h4>Contact</h4><a href="tel:{E(p['tel'].replace(' ',''))}">{E(p['tel'])}</a><a href="mailto:{E(p['email'])}">{E(p['email'])}</a><a href="contact.html">{E(p['adresse'])}</a></div>
 <div><h4>Informations</h4><a href="presentation.html">Qui sommes-nous</a><a href="mentions-legales.html">Mentions légales</a><a href="politique-confidentialite.html">Politique de confidentialité</a></div></div>
-<div class="base">© {E(p.get("annee", "2026"))} {nom}. Tous droits réservés.</div></div></footer></body></html>"""
+<div class="base">© {E(p.get("annee", "2026"))} {nom}. Tous droits réservés.</div></div></footer>{CART_JS if shop else ""}</body></html>"""
 
 def services_of(p, t):
     if p.get("services"):
         return [(s.get("icone", "gear"), s["titre"], s["texte"]) for s in p["services"]]
     return t["default_services"]
 
+def produits_of(p):
+    if p.get("produits"):
+        return [(x["nom"], x.get("prix", "00,00 €"), x.get("texte", "")) for x in p["produits"]]
+    return [(f"Produit exemple {i}", "00,00 €", "Courte description du produit, à compléter.") for i in range(1, 7)]
+
 def build_home(p, t, pal):
+    shop = p["secteur"] == "boutique"
     sv = services_of(p, t)
     h1a, h1b = p.get("titre", ["", ""]) if p.get("titre") else (f'{p["metier"].capitalize()}', f'à {p["ville"]}')
     cards = "".join(f'<article class="card">{icon(i)}<h3>{E(ti)}</h3><p>{E(tx)}</p></article>' for i, ti, tx in sv)
     vals = "".join(f'<article class="card"><h3>{E(a)}</h3><p>{E(b)}</p></article>' for a, b in t["valeurs"])
     steps = "".join(f"<li>{E(s)}</li>" for s in t["etapes"])
+    prod = ""
+    if shop:
+        pc = "".join(f'<article class="prod"><div class="ph">Photo du produit<br>(à fournir par vous)</div><div class="pb"><h3>{E(n)}</h3><p>{E(tx)}</p>'
+                     f'<div class="pf"><span class="pr">{E(pr)}</span><button class="btn" type="button" onclick="addCart()">Ajouter au panier</button></div></div></article>'
+                     for n, pr, tx in produits_of(p))
+        prod = (f'<section id="produits"><div class="wrap"><div class="sec-head"><h2>Nos produits</h2><p>Un aperçu de votre catalogue : photos, prix et ajout au panier. '
+                f'Dans cette maquette, le paiement n’est pas actif.</p></div><div class="prods">{pc}</div></div></section>')
     avis = p.get("avis") or {"texte": "Avis client à insérer ici : un témoignage réel renforce la confiance de vos futurs clients.", "auteur": "Prénom N., ville"}
     body = f"""
 <section class="hero"><div class="wrap grid"><div><span class="kicker">{E(p.get("kicker", t["hero_kicker"]))}</span>
 <h1>{E(h1a)} <em>{E(h1b)}</em></h1><p class="lead">{E(p["accroche"])}</p>
-<div class="cta"><a class="btn" href="contact.html">{E(p.get("cta", "Demander un devis"))}</a><a class="btn ghost" href="tel:{E(p['tel'].replace(' ',''))}">{E(p['tel'])}</a></div>
+<div class="cta"><a class="btn" href="{"#produits" if shop else "contact.html"}">{E(p.get("cta", "Demander un devis"))}</a><a class="btn ghost" href="tel:{E(p['tel'].replace(' ',''))}">{E(p['tel'])}</a></div>
 <div class="facts"><span>{icon("clock", 20)}{E(p.get("horaires", t["horaires"]))}</span><span>{icon("pin", 20)}{E(p["ville"])}{(' et ' + E(p['zone'])) if p.get('zone') else ''}</span></div></div>
 <div>{hero_art(p["secteur"])}</div></div></section>
-<section id="services" class="alt"><div class="wrap"><div class="sec-head"><h2>Ce que nous faisons</h2><p>{E(p.get("intro_services", "Des prestations simples à comprendre, réalisées avec soin."))}</p></div><div class="cards">{cards}</div></div></section>
+{prod}<section id="services" class="alt"><div class="wrap"><div class="sec-head"><h2>{"Nos rayons" if shop else "Ce que nous faisons"}</h2><p>{E(p.get("intro_services", "Retrouvez nos produits par catégorie." if shop else "Des prestations simples à comprendre, réalisées avec soin."))}</p></div><div class="cards">{cards}</div></div></section>
 <section><div class="wrap split"><div class="ph">Photo de l’équipe ou de l’atelier<br>(à fournir par vous)</div><div><div class="sec-head" style="margin-bottom:20px"><h2>{E(p.get("titre_apropos", "Un métier, une façon de faire"))}</h2></div>
 <p>{E(p["presentation"][0])}</p><p style="margin:14px 0 24px">{E(p["presentation"][1] if len(p["presentation"])>1 else "")}</p><a class="btn ghost" href="presentation.html">Découvrir notre histoire</a></div></div></section>
 <section class="alt"><div class="wrap"><div class="sec-head"><h2>Pourquoi nous choisir</h2></div><div class="cards">{vals}</div></div></section>
@@ -534,6 +600,7 @@ EXTRA_SECTIONS = {
     "beaute": [("sparkle", "Tarifs des prestations", "liste claire, par catégorie"), ("clock", "Réservation en ligne", "bouton vers votre outil de rendez-vous existant")],
     "bouche": [("basket", "Carte et produits du jour", "mise à jour sur simple mail"), ("cake", "Commandes spéciales", "formulaire pour gâteaux, plateaux, événements")],
     "auto": [("car", "Marques et services", "ce que vous réparez ou entretenez"), ("clock", "Prise de rendez-vous atelier", "formulaire dédié")],
+    "boutique": [("bag", "Panier et paiement en ligne", "paiement par carte via un prestataire sécurisé, à mettre en place avec vous"), ("truck", "Livraison et retrait", "modes, délais et frais d’envoi expliqués clairement"), ("card", "Conditions de vente", "CGV et droit de rétractation, obligatoires pour vendre en ligne")],
 }
 COMMON_SECTIONS = [
     ("brush", "Galerie de réalisations", "vos photos, présentées en grille"),
