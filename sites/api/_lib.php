@@ -63,6 +63,43 @@ function send_mail(string $to, string $subject, string $body, string $replyTo = 
     return @mail($to, $subject, $body, $h);
 }
 
+// e-mail avec pièces jointes : $files = [['name'=>..., 'type'=>..., 'path'=>...], ...]
+function send_mail_attach(string $to, string $subject, string $body, array $files, string $replyTo = ''): bool {
+    $c = cfg();
+    $from = $c['mail_from'] ?? 'no-reply@' . ($_SERVER['HTTP_HOST'] ?? 'artilien.com');
+    $b = 'b' . bin2hex(random_bytes(12));
+    $h = "From: Sites ArtiLien <$from>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"\r\n";
+    if ($replyTo !== '' && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) $h .= "Reply-To: $replyTo\r\n";
+    $m = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($body));
+    foreach ($files as $f) {
+        $m .= "--$b\r\nContent-Type: {$f['type']}; name=\"{$f['name']}\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"{$f['name']}\"\r\n\r\n" . chunk_split(base64_encode((string)file_get_contents($f['path'])));
+    }
+    $m .= "--$b--";
+    $subject = '=?UTF-8?B?' . base64_encode(preg_replace('/[\r\n]+/', ' ', $subject)) . '?=';
+    return @mail($to, $subject, $m, $h);
+}
+
+// images envoyées par le client (champ « fichiers[] ») : jpg/png/webp, 8 max, 5 Mo chacune. Renvoie [fichiers valides, erreur|null]
+function images_recues(string $champ = 'fichiers'): array {
+    $ok = []; $total = 0; $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    if (empty($_FILES[$champ]) || !is_array($_FILES[$champ]['name'])) return [[], null];
+    $fi = new finfo(FILEINFO_MIME_TYPE);
+    foreach ($_FILES[$champ]['name'] as $i => $orig) {
+        if (count($ok) >= 8) return [[], 'trop_de_fichiers'];
+        $err = $_FILES[$champ]['error'][$i];
+        if ($err === UPLOAD_ERR_NO_FILE) continue;
+        if ($err !== UPLOAD_ERR_OK) return [[], 'fichier_trop_gros'];
+        $tmp = $_FILES[$champ]['tmp_name'][$i]; $size = (int)$_FILES[$champ]['size'][$i];
+        if (!is_uploaded_file($tmp) || $size > 5 * 1024 * 1024) return [[], 'fichier_trop_gros'];
+        $total += $size; if ($total > 20 * 1024 * 1024) return [[], 'fichier_trop_gros'];
+        $mime = (string)$fi->file($tmp);
+        if (!isset($types[$mime]) || @getimagesize($tmp) === false) return [[], 'fichier_invalide'];
+        $base = preg_replace('/[^A-Za-z0-9_-]+/', '-', pathinfo((string)$orig, PATHINFO_FILENAME)); $base = trim(substr($base, 0, 40), '-') ?: 'image';
+        $ok[] = ['name' => ($i + 1) . '-' . $base . '.' . $types[$mime], 'type' => $mime, 'path' => $tmp];
+    }
+    return [$ok, null];
+}
+
 function stripe_call(string $method, string $path, array $params = []): array {
     $c = cfg();
     $key = $c['stripe_secret'] ?? '';

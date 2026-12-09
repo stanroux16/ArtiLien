@@ -686,6 +686,7 @@ COMMANDE_CSS = """
 .msg{padding:14px 16px;font-weight:600;margin-top:14px;display:none}.msg.ok{display:block;background:#e3f4e7;color:#14532d;border:1px solid #86c99a}.msg.err{display:block;background:#fde8e8;color:#7f1d1d;border:1px solid #e49a9a}
 #paiement{display:none}#checkout{min-height:300px;margin-top:14px;background:#fff;border-radius:6px;padding:6px}
 .price{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 4px}.price div{background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:14px 18px;flex:1;min-width:200px;color:var(--ink)}.price b{display:block;font-family:var(--h);font-size:1.9rem;line-height:1.1}
+.up{margin-top:22px;max-width:760px}.up input[type=file]{display:block;width:100%;background:#fff;color:#1d2430;border:1.5px dashed #8b93a1;padding:18px;border-radius:6px;cursor:pointer}.fl{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:10px}.fl li{display:flex;align-items:center;gap:8px;background:var(--soft);padding:6px 10px;font-size:.88rem;border-radius:6px}.fl img{width:44px;height:44px;object-fit:cover;border-radius:4px}
 .steps2{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}.steps2 li{background:var(--dark);color:#f4f1ea;padding:8px 14px;font-size:.92rem}
 """
 
@@ -701,6 +702,13 @@ def build_commande(p, t, pal):
  var t0=Math.floor(Date.now()/1000);
  var doms=(q.get('d')||'').split(',').map(function(x){return x.trim().toLowerCase()}).filter(function(x){return /^[a-z0-9.-]+\\.[a-z]{2,}$/.test(x)}).slice(0,15);
  if(doms.length){document.getElementById('domaines').value=doms.join('\n')}
+ var fi=document.getElementById('fichiers'), fl=document.getElementById('fl'), fe=document.getElementById('fe');
+ fi.addEventListener('change',function(){fl.innerHTML='';fe.className='msg';var ok=true,tot=0;
+  if(fi.files.length>8){ok=false;fe.textContent='8 images maximum.'}
+  Array.prototype.forEach.call(fi.files,function(x){tot+=x.size;if(x.size>5*1024*1024){ok=false;fe.textContent='« '+x.name+' » dépasse 5 Mo.'}
+   if(!/^image\\/(jpeg|png|webp)$/.test(x.type)){ok=false;fe.textContent='« '+x.name+' » : formats acceptés JPG, PNG, WebP.'}
+   var li=document.createElement('li'),im=document.createElement('img');im.alt='';im.src=URL.createObjectURL(x);li.appendChild(im);li.appendChild(document.createTextNode(x.name));fl.appendChild(li)});
+  if(!ok){fe.className='msg err';fi.value='';fl.innerHTML=''}});
  var f=document.getElementById('fm'), msg=document.getElementById('msg'), btn=document.getElementById('send');
  f.addEventListener('submit',function(e){e.preventDefault();
   var fd=new FormData(f);fd.append('slug',slug);fd.append('ref',ref);fd.append('t0',t0);if(!fd.get('commerce')){fd.append('commerce',document.body.getAttribute('data-nom')||'')}
@@ -709,7 +717,7 @@ def build_commande(p, t, pal):
    if(j.ok){msg.className='msg ok';msg.textContent='Merci, vos choix sont enregistrés. Vous pouvez maintenant régler pour lancer la mise en ligne.';
      document.getElementById('paiement').style.display='block';document.getElementById('paiement').scrollIntoView({behavior:'smooth'});btn.textContent='Choix enregistrés ✓';
      try{sessionStorage.setItem('email',fd.get('email'))}catch(x){}}
-   else{btn.disabled=false;btn.textContent='Enregistrer mes choix';msg.className='msg err';msg.textContent=({email_invalide:'Merci de vérifier votre adresse e-mail.',consentement:'Merci de cocher la case de consentement.',trop_rapide:'Un instant, puis réessayez.',trop_de_demandes:'Trop de tentatives, réessayez plus tard.'})[j.error]||'Un problème est survenu : écrivez-nous à artilien.contact@gmail.com.'}
+   else{btn.disabled=false;btn.textContent='Enregistrer mes choix';msg.className='msg err';msg.textContent=({email_invalide:'Merci de vérifier votre adresse e-mail.',consentement:'Merci de cocher la case de consentement.',fichier_trop_gros:'Une image dépasse 5 Mo (20 Mo au total).',fichier_invalide:'Seules les images JPG, PNG ou WebP sont acceptées.',trop_de_fichiers:'8 images maximum.',trop_rapide:'Un instant, puis réessayez.',trop_de_demandes:'Trop de tentatives, réessayez plus tard.'})[j.error]||'Un problème est survenu : écrivez-nous à artilien.contact@gmail.com.'}
   }).catch(function(){btn.disabled=false;btn.textContent='Enregistrer mes choix';msg.className='msg err';msg.textContent='Connexion impossible : écrivez-nous à artilien.contact@gmail.com.'})});
  var pay=document.getElementById('paybtn'), started=false, cg=document.getElementById('cgv'); cg.addEventListener('change',function(){pay.disabled=!cg.checked});
  pay.addEventListener('click',function(){ if(started)return; started=true; pay.disabled=true; pay.textContent='Chargement du paiement sécurisé…';
@@ -733,7 +741,7 @@ def build_commande(p, t, pal):
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">2</span>Polices de caractères</h2><div class="opts">{P["fonts"]}</div></div></section>
 <section class="ch-sec long"><div class="wrap"><h2><span class="ch-num">3</span>Logo</h2><p class="sub">Vous avez déjà un logo ? Choisissez une présentation, puis répondez à notre mail avec votre fichier : nous l’utiliserons à la place.</p><div class="opts">{P["logos"]}</div></div></section>
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">4</span>Ton des textes</h2><div class="opts">{P["tones"]}</div></div></section>
-<section class="ch-sec"><div class="wrap"><h2><span class="ch-num">5</span>Photos</h2><div class="opts">{P["photos"]}</div></div></section>
+<section class="ch-sec"><div class="wrap"><h2><span class="ch-num">5</span>Photos et logo</h2><div class="opts">{P["photos"]}</div><div class="up"><label class="l" for="fichiers">Ajoutez vos images <small class="h">logo, devanture, équipe, produits : 8 images maximum, 5 Mo chacune, formats JPG, PNG ou WebP (facultatif)</small></label><input id="fichiers" name="fichiers[]" type="file" accept="image/jpeg,image/png,image/webp" multiple><ul id="fl" class="fl"></ul><div id="fe" class="msg" role="status"></div></div></div></section>
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">6</span>Sections et fonctions en plus</h2><p class="sub">Cochez celles qui vous intéressent (facultatif).</p><ul class="lst">{P["lst"]}</ul></div></section>
 <section class="ch-sec"><div class="wrap"><h2><span class="ch-num">7</span>Votre adresse web</h2><p class="sub" id="domnote">Indiquez un ou plusieurs noms de domaine souhaités, un par ligne, par ordre de préférence : nous vérifions leur disponibilité et retenons le premier libre.</p>
 <div><label class="l" for="domaines">Noms de domaine souhaités *</label><textarea id="domaines" name="domaines" rows="3" required placeholder="monsite.fr&#10;mon-site.com&#10;monsite.net"></textarea></div></div></section>
